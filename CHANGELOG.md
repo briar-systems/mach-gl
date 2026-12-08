@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-08
+
+### Fixed
+- CI and CD run mach 7.12.0. The 0.8.0 release never published, because its workflows still installed mach 6.8.0, which rejects the mach 7 manifest.
+- CD refuses a tag that is not on `main`.
+
 ## [0.8.0] - 2026-12-08
 
 ### Changed

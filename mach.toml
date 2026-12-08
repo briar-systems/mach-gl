@@ -1,6 +1,6 @@
 [project]
 id = "gl"
-version = "0.8.0"
+version = "0.8.1"
 mach = "^7"
 src = "src"
 work = "out/{target.name}/{profile.name}"
