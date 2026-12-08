@@ -53,10 +53,10 @@ releases:
 ```toml
 [dep.gl]
 git = "https://github.com/briar-systems/mach-gl"
-version = "^0.7.0"
+version = "^0.8.1"
 ```
 
-Requires Mach 7. std follows its `branch/dev` until its v7 release.
+Requires Mach 7 and std 10.
 
 ## Goals
 
