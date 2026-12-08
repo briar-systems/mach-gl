@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-08
+
+### Changed
+- **Breaking: requires mach 7 and builds against std 10.5.0.** `[project].mach` moves from `^6` to `^7` and `[dep.std]` to `^10.5.0`, realized to v10.5.0 by the committed `dep/std` gitlink. Resolution is flat, so a consumer of gl must move to mach 7 and std 10 with it. The README describes the mach 7 surface.
+- CI and CD are the template `ci.yml` and `cd.yml` instead of the toolkit pipeline. Release archives are named by the build plan's target label, and the test-only `tests` artifact is never packaged.
+- The deprecated target `default` key is gone from the manifest.
+- Every checkout keeps LF line endings.
+
 ## [0.7.0] - 2026-09-26
 
 ### Changed

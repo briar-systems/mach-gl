@@ -1,6 +1,6 @@
 [project]
 id = "gl"
-version = "0.7.0"
+version = "0.8.0"
 mach = "^7"
 src = "src"
 work = "out/{target.name}/{profile.name}"
@@ -53,4 +53,4 @@ export = true
 
 [dep.std]
 git = "https://github.com/briar-systems/mach-std"
-ref = "branch/dev"
+version = "^10.5.0"
