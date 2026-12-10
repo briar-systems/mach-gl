@@ -2637,7 +2637,7 @@ pub fun debug_message_insert(source: u32, type: u32, id: u32, severity: u32, len
 }
 
 # wraps glDebugMessageCallback
-pub fun debug_message_callback(callback: fun(u32, u32, u32, u32, i32, *u8, ptr), userParam: ptr) {
+pub fun debug_message_callback(callback: c.GLDEBUGPROC, userParam: ptr) {
     c.glDebugMessageCallback(callback, userParam);
 }
 
@@ -3322,8 +3322,9 @@ fun abi_fake(x: i32, y: i32, width: i32, height: i32) {
     abi_h = height;
 }
 
-# pin the loaded-pointer call ABI: a Mach fake stands in for glScissor and the
-# wrapper must deliver every argument through the table without a GL context.
+# pin the loaded-pointer call ABI: a Mach fake stands in for glScissor, named
+# into the platform slot, and the wrapper must deliver every argument through
+# the table by the platform convention without a GL context.
 test cmd__loaded_pointer_call {
     c.glScissor = abi_fake;
     scissor(11, 22, 33, 44);

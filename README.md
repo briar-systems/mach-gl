@@ -67,8 +67,8 @@ Requires Mach 7 and std 10.
   table `load` fills.
 - Mach-idiomatic naming and types (`snake_case`, `bool`, `str`), mechanically
   derived so any GL reference maps directly.
-- Context-provider agnostic: anything that can produce a
-  `fun(*u8) ptr` proc loader works.
+- Context-provider agnostic: any C proc loader of the shape
+  `fun(*u8) ptr` works, such as `glfwGetProcAddress`.
 
 ## Non-goals (v1)
 
@@ -101,10 +101,14 @@ tools/
 
 OpenGL commands cannot be linked: implementations export them only through a
 context's proc loader. The raw layer is therefore a table of module-level
-function pointers, one per command, with the C name and C-faithful signature:
+function pointers, one per command, with the C name and C-faithful signature.
+Each pointer is typed by a platform alias named after its Khronos PFN typedef,
+because the driver is called by the platform's C convention, never by mach's:
 
 ```mach
-pub var glClear: fun(u32) = nil;
+#[convention("platform")]
+pub def PFNGLCLEARPROC: fun(u32);
+pub var glClear: PFNGLCLEARPROC = nil;
 ```
 
 `load` fills the table from a caller-supplied loader. Commands the running
@@ -116,8 +120,12 @@ context does not export stay `nil`; calling one is the same contract as in C
 # ---
 # loader: maps a command name to its address, or nil if unsupported
 # ret:    the number of commands resolved; unresolved pointers stay nil
-pub fun load(loader: fun(*u8) ptr) i64;
+pub fun load(loader: Loader) i64;
 ```
+
+`Loader` is the platform alias `fun(*u8) ptr`. A C loader such as
+`glfwGetProcAddress` passes directly, and a named mach function converts where
+it is named.
 
 Type mapping:
 
@@ -132,7 +140,7 @@ Type mapping:
 | `GLintptr`, `GLsizeiptr` | `i64` |
 | `GLsync`, `void*` (and any opaque pointer) | `ptr` |
 | `const GLchar*` | `*u8` |
-| `GLDEBUGPROC` | `fun(u32, u32, u32, u32, i32, *u8, ptr)` |
+| `GLDEBUGPROC` | `GLDEBUGPROC`, the platform alias `fun(u32, u32, u32, u32, i32, *u8, ptr)` |
 
 ### Idiomatic layer
 
