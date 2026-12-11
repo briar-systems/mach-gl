@@ -53,10 +53,10 @@ releases:
 ```toml
 [dep.gl]
 git = "https://github.com/briar-systems/mach-gl"
-version = "^0.8.1"
+version = "^0.9.0"
 ```
 
-Requires Mach 7 and std 10.
+Requires Mach 8 and std 10.
 
 ## Goals
 
@@ -101,10 +101,14 @@ tools/
 
 OpenGL commands cannot be linked: implementations export them only through a
 context's proc loader. The raw layer is therefore a table of module-level
-function pointers, one per command, with the C name and C-faithful signature:
+function pointers, one per command, with the C name and C-faithful signature.
+Each pointer's type is the Khronos `PFN...PROC` alias, marked
+`#[convention("platform")]` because GL implements it in C:
 
 ```mach
-pub var glClear: fun(u32) = nil;
+#[convention("platform")]
+pub def PFNGLCLEARPROC: fun(u32);
+pub var glClear: PFNGLCLEARPROC = nil;
 ```
 
 `load` fills the table from a caller-supplied loader. Commands the running
@@ -132,7 +136,7 @@ Type mapping:
 | `GLintptr`, `GLsizeiptr` | `i64` |
 | `GLsync`, `void*` (and any opaque pointer) | `ptr` |
 | `const GLchar*` | `*u8` |
-| `GLDEBUGPROC` | `fun(u32, u32, u32, u32, i32, *u8, ptr)` |
+| `GLDEBUGPROC` | `c.GLDEBUGPROC`, a `#[convention("platform")]` alias of `fun(u32, u32, u32, u32, i32, *u8, ptr)` |
 
 ### Idiomatic layer
 

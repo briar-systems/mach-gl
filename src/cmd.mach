@@ -2637,7 +2637,7 @@ pub fun debug_message_insert(source: u32, type: u32, id: u32, severity: u32, len
 }
 
 # wraps glDebugMessageCallback
-pub fun debug_message_callback(callback: fun(u32, u32, u32, u32, i32, *u8, ptr), userParam: ptr) {
+pub fun debug_message_callback(callback: c.GLDEBUGPROC, userParam: ptr) {
     c.glDebugMessageCallback(callback, userParam);
 }
 
