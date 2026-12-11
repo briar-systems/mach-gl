@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-11
+
+### Changed
+- **Breaking: requires mach 8 and builds against std 10.9.0** (briar-systems/mach#5311). `[project].mach` moves from `^7` to `^8`, and the std pin lives in `mach.toml` as `pin`, where it was a `dep/std` gitlink. `.gitmodules` is gone and `dep/` is ignored, so `mach dep pull .` realizes it.
+- **Breaking: every loaded pointer is called by the platform's C convention.** mach 8 calls a function type with no `#[convention]` by mach's own convention, so each `gl.c` pointer is now typed by a generated `#[convention("platform")]` alias carrying its Khronos name (`glClear: PFNGLCLEARPROC`). `debug_message_callback` takes `c.GLDEBUGPROC`, a platform alias, and a mach function named there is converted to it. A consumer that stored a pointer in a `fun(...)` of its own must use the alias.
+
 ## [0.8.1] - 2026-12-08
 
 ### Fixed
